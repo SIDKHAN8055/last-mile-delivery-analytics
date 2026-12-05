@@ -14,7 +14,7 @@ This project analyzes last-mile delivery operations to understand delivery succe
 
 
 
-It demonstrates a practical data engineering workflow using Python, AWS services, SQL, and Power BI.
+It demonstrates a practical data engineering workflow using Python, AWS services, SQL, dimensional modeling, and Power BI.
 
 
 
@@ -44,7 +44,7 @@ Synthetic Data → Python Data Validation \& Cleaning → Amazon S3 → AWS Glue
 
 \- SQL
 
-\- Parquet
+\- Apache Parquet
 
 \- Power BI
 
@@ -54,7 +54,7 @@ Synthetic Data → Python Data Validation \& Cleaning → Amazon S3 → AWS Glue
 
 
 
-The pipeline processes multiple datasets:
+The pipeline processes four datasets:
 
 
 
@@ -76,11 +76,29 @@ Invalid records are quarantined, while validated datasets are cleaned and prepar
 
 
 
+\### Data Quality
+
+
+
+\- Duplicate record detection
+
+\- Missing value validation
+
+\- Invalid record identification
+
+\- Quarantine handling
+
+\- Cleaned dataset generation
+
+
+
 \## AWS Data Pipeline
 
 
 
 \### Amazon S3
+
+
 
 Used as the central data lake storage layer for raw, processed, and curated datasets.
 
@@ -88,11 +106,23 @@ Used as the central data lake storage layer for raw, processed, and curated data
 
 \### AWS Glue
 
+
+
 Used for cataloging datasets and transforming processed CSV data into optimized Parquet format.
 
 
 
+\### AWS Glue Data Catalog
+
+
+
+Maintains metadata and table definitions for datasets used in analytics.
+
+
+
 \### Amazon Athena
+
+
 
 Used for serverless SQL analytics, performance analysis, and dimensional data modeling.
 
@@ -116,7 +146,7 @@ A dimensional model was created containing:
 
 
 
-The model supports analytical queries and reporting across delivery performance, customers, cities, partners, and dates.
+The warehouse supports analytical queries across delivery performance, cities, partners, order values, and dates.
 
 
 
@@ -124,11 +154,109 @@ The model supports analytical queries and reporting across delivery performance,
 
 
 
-The interactive dashboard includes:
+The Power BI report provides interactive analysis of delivery performance and operational efficiency.
 
 
 
-\- Delivery Overview
+\### Delivery Overview
 
-\- Delivery Success and Failure KPIs
+
+
+Key dashboard metrics and visualizations include:
+
+
+
+\- Total deliveries
+
+\- Delivered and failed deliveries
+
+\- Delivery success and failure rates
+
+\- City-level failure analysis
+
+\- Delivery partner performance
+
+\- Monthly delivery trends
+
+\- Average delivery duration
+
+\- Delivery status distribution
+
+\- Interactive city and partner filters
+
+
+
+!\[Delivery Overview](screenshots/Delivery\_Overview.png)
+
+
+
+\### Business Insights
+
+
+
+The business insights report highlights operational findings and recommended actions based on the analytics.
+
+
+
+!\[Business Insights](screenshots/Business\_Insights.png)
+
+
+
+\## Key Business Findings
+
+
+
+\- Overall delivery success rate: \*\*85.08%\*\*
+
+\- Overall delivery failure rate: \*\*9.73%\*\*
+
+\- Mumbai recorded the highest city-level failure rate at \*\*10.53%\*\*
+
+\- Delhi recorded a failure rate of \*\*9.95%\*\*
+
+\- Approximately \*\*63.7% of delivery records involved multiple attempts\*\*
+
+
+
+These findings help identify geographic performance variations and potential operational inefficiencies.
+
+
+
+\## Business Recommendations
+
+
+
+\- Improve first-attempt delivery success through customer confirmation and address validation.
+
+\- Prioritize operational improvement in cities with higher delivery failure rates.
+
+\- Monitor delivery partner performance and identify opportunities for targeted interventions.
+
+\- Analyze repeated delivery attempts to reduce operational workload and delivery costs.
+
+
+
+\## Project Objective
+
+
+
+The objective of this project is to demonstrate an end-to-end data engineering workflow, from raw data generation and validation to cloud-based processing, dimensional modeling, SQL analytics, and business intelligence reporting.
+
+
+
+It showcases how data engineering and analytics can transform operational delivery data into actionable business insights.
+
+
+
+\## Author
+
+
+
+\*\*SIDKHAN8055\*\*
+
+
+
+GitHub: https://github.com/SIDKHAN8055
+
+
 
